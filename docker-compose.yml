@@ -1,0 +1,25 @@
+services:
+  seo-dashboard:
+    build: .
+    image: seo-dashboard
+    container_name: seo-dashboard
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in the .env file}
+      TZ: ${TZ:-UTC}
+      SCHEDULE_HOUR: ${SCHEDULE_HOUR:-4}
+    volumes:
+      - seo-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  seo-data:

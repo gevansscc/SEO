@@ -1,0 +1,8 @@
+fastapi==0.168.5
+uvicorn==0.58.0
+httpx==0.29.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
+protego==0.7.0
+google-auth==2.63.7
+requests==2.34.2

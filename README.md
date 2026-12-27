@@ -28,7 +28,13 @@ You need Docker with the Compose plugin. The [official Ubuntu guide](https://doc
    docker compose up -d --build
    ```
 
-4. Open `http://<mac-mini-address>:8080` from any device on your network. `hostname -I` prints the address.
+4. Open `http://<mac-mini-address>:8642` from any device on your network. `hostname -I` prints the address.
+
+If Docker says "port is already allocated", another service is using that port. List the ports in use, set `PORT` in `.env` to one that is not listed, and start again:
+
+```bash
+sudo ss -tlnp
+```
 
 It starts again by itself after a reboot, as long as Docker does (`sudo systemctl enable docker`).
 

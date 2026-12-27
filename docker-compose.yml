@@ -5,7 +5,7 @@ services:
     container_name: seo-dashboard
     restart: unless-stopped
     ports:
-      - "${PORT:-8080}:8080"
+      - "${PORT:-8642}:8080"
     environment:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in the .env file}
       TZ: ${TZ:-UTC}

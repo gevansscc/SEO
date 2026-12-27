@@ -12,8 +12,8 @@ services:
       SCHEDULE_HOUR: ${SCHEDULE_HOUR:-4}
     volumes:
       - seo-data:/data
-    security_opt:
-      - no-new-privileges:true
+    # no-new-privileges is left out on purpose: with some AppArmor setups, such as Docker
+    # from Snap, it stops the container from starting. The image has no setuid programs instead.
     cap_drop:
       - ALL
     logging:

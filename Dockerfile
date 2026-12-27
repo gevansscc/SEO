@@ -5,6 +5,8 @@ WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app app
+# Nothing in the container can raise its own privileges.
+RUN find / -xdev -type f -perm /6000 -exec chmod a-s {} +
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DATA_DIR=/data
 USER app
 VOLUME /data
